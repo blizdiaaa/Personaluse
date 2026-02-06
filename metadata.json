@@ -1,0 +1,7 @@
+{
+  "name": "Blizdia's Personas",
+  "description": "An immersive, cosmic persona management system featuring orbital entities, ethereal transitions, and a unique 'summoning' creation experience.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
