@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo, memo } from 'react';
 import { motion, AnimatePresence, MotionValue, useTransform } from 'framer-motion';
-import { Persona } from '../types';
+import { Persona } from '../types.ts';
 
 interface PersonaGalleryProps {
   personas: Persona[];

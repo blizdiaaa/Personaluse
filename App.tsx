@@ -1,12 +1,12 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Persona, PersonaType } from './types';
-import { INITIAL_PERSONAS } from './constants';
-import PersonaGallery from './components/PersonaGallery';
-import PersonaSummoner from './components/PersonaSummoner';
-import PersonaDetail from './components/PersonaDetail';
-import Atmosphere from './components/Atmosphere';
+import { Persona, PersonaType } from './types.ts';
+import { INITIAL_PERSONAS } from './constants.ts';
+import PersonaGallery from './components/PersonaGallery.tsx';
+import PersonaSummoner from './components/PersonaSummoner.tsx';
+import PersonaDetail from './components/PersonaDetail.tsx';
+import Atmosphere from './components/Atmosphere.tsx';
 import { Plus, Wind, Layers, CheckCircle2 } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -19,7 +19,7 @@ const App: React.FC = () => {
   const [selectedPersona, setSelectedPersona] = useState<Persona | null>(null);
   const [showSyncStatus, setShowSyncStatus] = useState(false);
 
-  // Persistence Hook
+  // Persistence Hook - Saves every time 'personas' changes
   useEffect(() => {
     localStorage.setItem('blizdia_personas_v4', JSON.stringify(personas));
     setShowSyncStatus(true);
@@ -27,7 +27,7 @@ const App: React.FC = () => {
     return () => clearTimeout(timer);
   }, [personas]);
 
-  // Optimized mouse tracking
+  // Optimized mouse tracking for Parallax
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springConfig = { damping: 50, stiffness: 200, mass: 0.5 };
